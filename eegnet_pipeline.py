@@ -1,14 +1,28 @@
+import os
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
+os.environ['TF_NUM_INTEROP_THREADS'] = '1'
+os.environ['TF_NUM_INTRAOP_THREADS'] = '1'
+
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import LabelEncoder
 from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.utils.class_weight import compute_class_weight
+import tensorflow as tf
 from tensorflow.keras.utils import to_categorical
 from tensorflow.keras.callbacks import EarlyStopping
 from tensorflow.keras.optimizers import Adam
 import seaborn as sns
-import eegnet_model as em  # adjust to your actual import
+import EEGModels_new as em  # adjust to your actual import
 
+# Memory growth — after tf import
+gpus = tf.config.list_physical_devices('GPU')
+if gpus:
+    for gpu in gpus:
+        tf.config.experimental.set_memory_growth(gpu, True)
+
+def test_imports():
+    print("Testing imports...")
 
 def train_eegnet(
     train_df,                          # dataframe with 'index' and 'category' columns (training)
@@ -169,7 +183,8 @@ def train_eegnet(
         validation_split=0.2,
         shuffle=True,
         callbacks=[early_stop],
-        class_weight=class_weight_dict
+        class_weight=class_weight_dict,
+        verbose=1
     )
     print(f"Training stopped at epoch {len(history.history['loss'])}")
 
@@ -229,6 +244,8 @@ def train_eegnet(
         'report':        report,
         'predicted_categories': le.inverse_transform(predicted_indices),
         'true_categories':      le.inverse_transform(true_indices),
+        'x_test':               x_test,
+        'y_test':               y_test,
     }
 
     return model, history, le, results
@@ -249,7 +266,7 @@ if __name__ == "__main__":
         categories=None,                         # all 12 categories
         dropoutRate=0.5,
         dropoutType='SpatialDropout2D',
-        batch_size=32,
+        batch_size=16,
         epochs=50,
         learning_rate=0.001,
         patience=10,

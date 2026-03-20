@@ -4,6 +4,9 @@ THINGS_EEG2/
 # Category data
 THINGS/
 
+# Irrelevant files
+old/
+
 __pycache__/
 *.pyc
 *.pyo

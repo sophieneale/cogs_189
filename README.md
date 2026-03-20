@@ -1,172 +1,73 @@
-# Introduction
-This is the Army Research Laboratory (ARL) EEGModels project: A Collection of Convolutional Neural Network (CNN) models for EEG signal processing and classification, written in Keras and Tensorflow. The aim of this project is to
+# THINGS-EEG2 Image Category Classification Using a Modernized EEGNet Deep Learning Model
 
-- provide a set of well-validated CNN models for EEG signal processing and classification
-- facilitate reproducible research and
-- enable other researchers to use and compare these models as easy as possible on their data
+This project trains and evaluates a modernized EEGNet deep learning model to classify image categories from EEG brain signals recorded while participants viewed images from the THINGS-EEG2 dataset. The original EEGNet implementation has been adapted for compatibility with TensorFlow 2 and modern Python on Apple Silicon (M-series Macs).
 
-# Requirements
+---
 
-- Python == 3.7 or 3.8
-- tensorflow == 2.X (verified working with 2.0 - 2.3, both for CPU and GPU)
+## Dataset
 
-To run the EEG/MEG ERP classification sample script, you will also need
+**THINGS-EEG2** is a large-scale EEG dataset in which participants viewed images drawn from the THINGS object concept database while EEG was recorded.
 
-- mne >= 0.17.1
-- PyRiemann >= 0.2.5
-- scikit-learn >= 0.20.1
-- matplotlib >= 2.2.3
-
-# Models Implemented
-
-- EEGNet [[1]](http://stacks.iop.org/1741-2552/15/i=5/a=056013). Both the original model and the revised model are implemented.
-- EEGNet variant used for classification of Steady State Visual Evoked Potential (SSVEP) Signals [[2]](http://iopscience.iop.org/article/10.1088/1741-2552/aae5d8)
-- DeepConvNet [[3]](https://onlinelibrary.wiley.com/doi/full/10.1002/hbm.23730)
-- ShallowConvNet [[3]](https://onlinelibrary.wiley.com/doi/full/10.1002/hbm.23730)
+- **Training set**: 16,740 image concepts, each presented once per subject (4 EEG trials per image concept)
+- **Test set**: 200 image concepts, each presented 80 times per subject (enabling trial averaging for clean evaluation)
+- **EEG**: 17 channels, 100 timepoints per trial (epoch window: -200ms to 790ms relative to stimulus onset)
+- **Subjects**: Multiple subjects available; models can be trained per-subject or aggregated
 
 
-# Usage
+Each `.npy` file contains a dictionary with the key `preprocessed_eeg_data`, storing a 4D array of shape `(n_stimuli, n_trials, n_channels, n_timepoints)`.
 
-To use this package, place the contents of this folder in your PYTHONPATH environment variable. Then, one can simply import any model and configure it as
+### Category Filtering
 
+Categories were selected if they met the following criteria:
+- **25 or more** training image concepts
+- **3 or more** test image concepts
 
-```python
+This yields **7 categories**: animal, clothing, food, musical instrument, sports equipment, tool, vehicle.
 
-from EEGModels import EEGNet, ShallowConvNet, DeepConvNet
+---
 
-model  = EEGNet(nb_classes = ..., Chans = ..., Samples = ...)
+## Model Architecture
 
-model2 = ShallowConvNet(nb_classes = ..., Chans = ..., Samples = ...)
+**EEGNet** (Lawhern et al., 2018) is a compact convolutional neural network designed specifically for EEG-based brain-computer interface decoding. It is notable for its small parameter count and neurophysiologically interpretable architecture.
 
-model3 = DeepConvNet(nb_classes = ..., Chans = ..., Samples = ...)
+The architecture consists of three main blocks:
 
-```
+**1. Temporal Convolution**
+A standard 2D convolution across time that learns spectral filters — analogous to bandpass filtering. The learned filters can be analyzed via FFT to reveal which frequency bands (delta, theta, alpha, beta, gamma) the model relies on.
 
-Compile the model with the associated loss function and optimizer (in our case, the categorical cross-entropy and Adam optimizer, respectively). Then fit the model and predict on new test data.
+**2. Depthwise Spatial Convolution**
+A depthwise convolution across EEG channels that learns a spatial filter for each temporal filter. This directly learns which electrodes are most informative, making the weights interpretable as a spatial importance map across the scalp.
 
-```python
+**3. Separable Convolution**
+A depthwise separable convolution that learns temporal dynamics after spatial filtering, efficiently capturing how filtered signals evolve over time.
 
-model.compile(loss = 'categorical_crossentropy', optimizer = 'adam')
-fittedModel    = model.fit(...)
-predicted      = model.predict(...)
+The final classification layer uses softmax over the 7 category outputs.
 
-```
+## Project Files
 
-# EEGNet Feature Explainability
+| File | Description |
+|---|---|
+| `eegnet_pipeline.py` | Full training pipeline — loads data, builds model, trains, evaluates, and returns results |
+| `EEGModels_new.py` | Modernized EEGNet architecture adapted for TensorFlow 2 and Apple Silicon |
+| `model_summary.py` | Interpretability analyses — temporal filters, spatial filters, Grad-CAM, permutation channel importance, t-SNE feature space |
 
-Note: Please see https://github.com/vlawhern/arl-eegmodels/issues/29 for additional steps needed to get this to work with Tensorflow 2.
+---
 
-To reproduce the EEGNet single-trial feature relevance results as we reported in [[1]](http://stacks.iop.org/1741-2552/15/i=5/a=056013), download and install DeepExplain located [[here]](https://github.com/marcoancona/DeepExplain), which implements a variety of relevance attribution methods (both gradient-based and perturbation-based). A sketch of how to use it is given below:
+## Interpretability Analyses
 
-```python
-from EEGModels import EEGNet
-from tensorflow.keras.models import Model
-from deepexplain.tensorflow import DeepExplain
-from tensorflow.keras import backend as K
+After training, the following analyses can be extracted via `extract_all()` in `model_summary.py`:
 
-# configure, compile and fit the model
- 
-model          = EEGNet(nb_classes = ..., Chans = ..., Samples = ...)
-model.compile(loss = 'categorical_crossentropy', optimizer = 'adam')
-fittedModel    = model.fit(...)
+- **Temporal filter FFT** — frequency band sensitivity of learned convolutional filters
+- **Spatial filters** — per-channel weights from the depthwise convolution layer
+- **Grad-CAM** — per-trial heatmaps over channels × time showing which timepoints drove each classification decision
+- **Timepoint importance** — Grad-CAM averaged across all trials, with ERP component markers (N170, P300)
+- **Permutation channel importance** — accuracy drop when each channel is zeroed out, indicating electrode-level contribution
+- **t-SNE feature space** — 2D projection of learned trial embeddings, visualizing category clustering
 
-# use DeepExplain to get individual trial feature relevances for some test data (X_test, Y_test). 
-# Note that model.layers[-2] points to the dense layer prior to softmax activation. Also, we use
-# the DeepLIFT method in the paper, although other options, including epsilon-LRP, are available.
-# This works with all implemented models. 
+---
 
-# here, Y_test and X_test are the one-hot encodings of the class labels and
-# the data, respectively. 
+## References
 
-with DeepExplain(session = K.get_session()) as de:
-	input_tensor   = model.layers[0].input
-	fModel         = Model(inputs = input_tensor, outputs = model.layers[-2].output)    
-	target_tensor  = fModel(input_tensor)    
+Lawhern, V. J., Solon, A. J., Waytowich, N. R., Gordon, S. M., Hung, C. P., & Lance, B. J. (2018). EEGNet: A compact convolutional neural network for EEG-based brain–computer interfaces. *Journal of Neural Engineering*, 15(5), 056013.
 
-	# can use epsilon-LRP as well if you like.
-	attributions   = de.explain('deeplift', target_tensor * Y_test, input_tensor, X_test)
-	# attributions = de.explain('elrp', target_tensor * Y_test, input_tensor, X_test)	
-
-
-```
-
-
-# Paper Citation
-
-If you use the EEGNet model in your research and found it helpful, please cite the following paper:
-
-```
-@article{Lawhern2018,
-  author={Vernon J Lawhern and Amelia J Solon and Nicholas R Waytowich and Stephen M Gordon and Chou P Hung and Brent J Lance},
-  title={EEGNet: a compact convolutional neural network for EEG-based brain–computer interfaces},
-  journal={Journal of Neural Engineering},
-  volume={15},
-  number={5},
-  pages={056013},
-  url={http://stacks.iop.org/1741-2552/15/i=5/a=056013},
-  year={2018}
-}
-```
-
-If you use the SSVEP variant of the EEGNet model in your research and found it helpful, please cite the following paper:
-
-```
-@article{Waytowich2018,
-  author={Nicholas Waytowich and Vernon J Lawhern and Javier O Garcia and Jennifer Cummings and Josef Faller and Paul Sajda and Jean M
-Vettel},
-  title={Compact convolutional neural networks for classification of asynchronous steady-state visual evoked potentials},
-  journal={Journal of Neural Engineering},
-  volume={15},
-  number={6},
-  pages={066031},
-  url={http://stacks.iop.org/1741-2552/15/i=6/a=066031},
-  year={2018}
-}
-	
-```
-
-Similarly, if you use the ShallowConvNet or DeepConvNet models and found them helpful, please cite the following paper:
-
-```
-@article{hbm23730,
-author = {Schirrmeister Robin Tibor and 
-          Springenberg Jost Tobias and 
-          Fiederer Lukas Dominique Josef and 
-          Glasstetter Martin and 
-          Eggensperger Katharina and 
-          Tangermann Michael and 
-          Hutter Frank and 
-          Burgard Wolfram and 
-          Ball Tonio},
-title = {Deep learning with convolutional neural networks for EEG decoding and visualization},
-journal = {Human Brain Mapping},
-volume = {38},
-number = {11},
-pages = {5391-5420},
-keywords = {electroencephalography, EEG analysis, machine learning, end‐to‐end learning, brain–machine interface, brain–computer interface, model interpretability, brain mapping},
-doi = {10.1002/hbm.23730},
-url = {https://onlinelibrary.wiley.com/doi/abs/10.1002/hbm.23730}
-}
-```
-
-# Legal Disclaimer
-
-This project is governed by the terms of the Creative Commons Zero 1.0 Universal (CC0 1.0) Public Domain Dedication (the Agreement). You should have received a copy of the Agreement with a copy of this software. If not, see https://github.com/USArmyResearchLab/ARLDCCSO. Your use or distribution of ARL EEGModels, in both source and binary form, in whole or in part, implies your agreement to abide by the terms set forth in the Agreement in full. 
- 
-Other portions of this project are subject to domestic copyright protection under 17 USC Sec. 105.  Those portions are licensed under the Apache 2.0 license.  The complete text of the license governing this material is in the file labeled LICENSE.TXT that is a part of this project's official distribution. 
-
-arl-eegmodels is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. 
-
-You may find the full license in the file LICENSE in this directory.
-
-# Contributions
-
-Due to legal issues, every contributor will need to have a signed Contributor License Agreement on file. The ARL Contributor License Agreement (ARL Form 266) can be found [here](https://github.com/USArmyResearchLab/ARL-Open-Source-Guidance-and-Instructions/blob/master/ARL%20Form%20-%20266.pdf). 
-
-Each external contributor must execute and return a copy for each project that he or she intends to contribute to. 
-
-Once ARL receives the executed form, it will remain in force permanently. 
-
-Thus, external contributors need only execute the form once for each project that they plan on contributing to.
-
-
+Gifford, A. T., Cichy, R. M., et al. (2022). THINGS-EEG2: A large-scale EEG dataset for human visual object recognition research. *NeuroImage*.
