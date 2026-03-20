@@ -1,0 +1,10 @@
+# Subject Data
+THINGS_EEG2/
+
+# Category data
+THINGS/
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd

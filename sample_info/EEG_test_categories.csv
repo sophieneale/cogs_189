@@ -1,0 +1,25 @@
+conceptID,concept_x,THINGS_index,category
+00714_grenade,grenade,713,weapon
+00470_dagger,dagger,469,weapon
+01609_table,table,1608,furniture
+00121_bench,bench,120,furniture
+00975_marijuana,marijuana,974,plant
+00228_bush,bush,227,plant
+00746_handbrake,handbrake,745,part of car
+01618_taillight,taillight,1617,part of car
+00518_dreidel,dreidel,517,toy
+01319_robot,robot,1318,toy
+01766_vise,vise,1765,tool
+00051_backscratcher,backscratcher,50,tool
+00354_cleat,cleat,353,sports equipment
+00084_basketball,basketball,83,sports equipment
+00523_drum,drum,522,musical instrument
+00087_bassoon,bassoon,86,musical instrument
+01725_tube_top,tube_top,1724,clothing
+00370_coat,coat,369,clothing
+01543_station_wagon,station_wagon,1542,vehicle
+00844_jeep,jeep,843,vehicle
+01229_possum,possum,1228,animal
+01174_piglet,piglet,1173,animal
+01806_wheat,wheat,1805,food
+00097_batter,batter,96,food

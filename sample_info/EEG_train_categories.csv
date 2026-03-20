@@ -1,0 +1,181 @@
+conceptID,concept_x,THINGS_index,category
+00954_machete,machete,953,weapon
+01810_whip,whip,1809,weapon
+00895_landmine,landmine,894,weapon
+01312_rifle,rifle,1311,weapon
+00728_gun,gun,727,weapon
+00148_blowgun,blowgun,147,weapon
+01603_sword,sword,1602,weapon
+00099_bazooka,bazooka,98,weapon
+00445_crossbow,crossbow,444,weapon
+01007_missile,missile,1006,weapon
+00161_bomb,bomb,160,weapon
+00261_cannon,cannon,260,weapon
+00955_machine_gun,machine_gun,954,weapon
+01685_torpedo,torpedo,1684,weapon
+01511_spear,spear,1510,weapon
+00909_lectern,lectern,908,furniture
+01836_workbench,workbench,1835,furniture
+01270_rack2,rack2,1269,furniture
+00301_chair,chair,300,furniture
+00634_footrest,footrest,633,furniture
+01087_ottoman,ottoman,1086,furniture
+01549_step_stool,step_stool,1548,furniture
+01493_sofa_bed,sofa_bed,1492,furniture
+00104_beanbag,beanbag,103,furniture
+01322_rocking_chair,rocking_chair,1321,furniture
+01295_recliner,recliner,1294,furniture
+00948_loveseat,loveseat,947,furniture
+00223_bunkbed,bunkbed,222,furniture
+00168_bookshelf,bookshelf,167,furniture
+01562_stool,stool,1561,furniture
+01709_tree,tree,1708,plant
+00015_aloe,aloe,14,plant
+00835_ivy,ivy,834,plant
+01210_poinsettia,poinsettia,1209,plant
+01803_weed,weed,1802,plant
+00236_cactus,cactus,235,plant
+00774_hedge,hedge,773,plant
+00367_clover,clover,366,plant
+00032_apple_tree,apple_tree,31,plant
+00063_bamboo,bamboo,62,plant
+01728_tumbleweed,tumbleweed,1727,plant
+00706_grass,grass,705,plant
+00578_fern,fern,577,plant
+00705_grapevine,grapevine,704,plant
+01023_moss,moss,1022,plant
+01072_odometer,odometer,1071,part of car
+00220_bumper,bumper,219,part of car
+00922_license_plate,license_plate,921,part of car
+01822_windshield_wiper,windshield_wiper,1821,part of car
+00662_gasket,gasket,661,part of car
+00270_car_seat,car_seat,269,part of car
+01294_rearview_mirror,rearview_mirror,1293,part of car
+01547_steering_wheel,steering_wheel,1546,part of car
+01587_sunroof,sunroof,1586,part of car
+01513_speedometer,speedometer,1512,part of car
+00008_airbag,airbag,7,part of car
+00669_gearshift,gearshift,668,part of car
+00810_hubcap,hubcap,809,part of car
+00766_headlight,headlight,765,part of car
+00269_car_door,car_door,268,part of car
+01556_stilt,stilt,1555,toy
+01848_yo-yo,yo-yo,1847,toy
+01323_rocking_horse,rocking_horse,1322,toy
+00732_gyroscope,gyroscope,731,toy
+00875_kite,kite,874,toy
+01209_pogo_stick,pogo_stick,1208,toy
+01701_train_set,train_set,1700,toy
+01636_teddy_bear,teddy_bear,1635,toy
+00169_boomerang,boomerang,168,toy
+00914_lego,lego,913,toy
+01288_rattle,rattle,1287,toy
+01531_squirt_gun,squirt_gun,1530,toy
+00973_marble,marble,972,toy
+00644_frisbee,frisbee,643,toy
+00501_dollhouse,dollhouse,500,toy
+00433_crank,crank,432,tool
+01388_scraper,scraper,1387,tool
+01462_sledgehammer,sledgehammer,1461,tool
+01367_saw,saw,1366,tool
+01368_sawhorse,sawhorse,1367,tool
+01333_rope,rope,1332,tool
+01495_soldering_iron,soldering_iron,1494,tool
+00584_file1,file1,583,tool
+01842_wrench,wrench,1841,tool
+01539_staple_gun,staple_gun,1538,tool
+01216_polisher,polisher,1215,tool
+00624_flyswatter,flyswatter,623,tool
+00963_mallet,mallet,962,tool
+01392_screwdriver,screwdriver,1391,tool
+01802_wedge,wedge,1801,tool
+00085_basketball_hoop,basketball_hoop,84,sports equipment
+01246_puck,puck,1245,sports equipment
+01327_rollerblade,rollerblade,1326,sports equipment
+01033_mouthpiece,mouthpiece,1032,sports equipment
+01185_ping-pong_table,ping-pong_table,1184,sports equipment
+00842_javelin,javelin,841,sports equipment
+01328_rollerskate,rollerskate,1327,sports equipment
+00095_baton3,baton3,94,sports equipment
+01702_trampoline,trampoline,1701,sports equipment
+01344_saddle,saddle,1343,sports equipment
+00784_hockey_stick,hockey_stick,783,sports equipment
+00156_bobsled,bobsled,155,sports equipment
+00630_football,football,629,sports equipment
+01257_punching_bag,punching_bag,1256,sports equipment
+01588_surfboard,surfboard,1587,sports equipment
+00069_banjo,banjo,68,musical instrument
+00966_mandolin,mandolin,965,musical instrument
+01369_saxophone,saxophone,1368,musical instrument
+00865_kazoo,kazoo,864,musical instrument
+00871_keyboard,keyboard,870,musical instrument
+00798_horn,horn,797,musical instrument
+01620_tambourine,tambourine,1619,musical instrument
+00117_bell,bell,116,musical instrument
+01844_xylophone,xylophone,1843,musical instrument
+01711_triangle,triangle,1710,musical instrument
+00754_harmonica,harmonica,753,musical instrument
+00163_bongo,bongo,162,musical instrument
+00621_flute,flute,620,musical instrument
+01083_organ,organ,1082,musical instrument
+01743_ukulele,ukulele,1742,musical instrument
+01760_vest,vest,1759,clothing
+00847_jersey,jersey,846,clothing
+01110_pantsuit,pantsuit,1109,clothing
+01739_tuxedo,tuxedo,1738,clothing
+00091_bathrobe,bathrobe,90,clothing
+00186_bra,bra,185,clothing
+01745_undershirt,undershirt,1744,clothing
+00519_dress,dress,518,clothing
+00145_blouse,blouse,144,clothing
+01458_skirt,skirt,1457,clothing
+01431_shorts,shorts,1430,clothing
+00913_leggings,leggings,912,clothing
+00873_kilt,kilt,872,clothing
+01738_turtleneck,turtleneck,1737,clothing
+00945_loincloth,loincloth,944,clothing
+01317_roadsweeper,roadsweeper,1316,vehicle
+01773_wagon,wagon,1772,vehicle
+01311_rickshaw,rickshaw,1310,vehicle
+01631_taxi,taxi,1630,vehicle
+01261_quad,quad,1260,vehicle
+00268_car,car,267,vehicle
+01579_subway,subway,1578,vehicle
+00250_camper,camper,249,vehicle
+01026_motorcycle,motorcycle,1025,vehicle
+01484_snowmobile,snowmobile,1483,vehicle
+00277_carriage,carriage,276,vehicle
+00772_hearse,hearse,771,vehicle
+01379_school_bus,school_bus,1378,vehicle
+01721_truck,truck,1720,vehicle
+01699_train,train,1698,vehicle
+00676_giraffe,giraffe,675,animal
+01410_shark,shark,1409,animal
+00885_koala,koala,884,animal
+01415_sheep,sheep,1414,animal
+01081_orangutan,orangutan,1080,animal
+00505_donkey,donkey,504,animal
+00719_groundhog,groundhog,718,animal
+00667_gazelle,gazelle,666,animal
+00428_coyote,coyote,427,animal
+01015_mole,mole,1014,animal
+01017_mongoose,mongoose,1016,animal
+00001_aardvark,aardvark,0,animal
+01283_ram,ram,1282,animal
+01852_zebra,zebra,1851,animal
+00846_jellyfish,jellyfish,845,animal
+00283_casserole,casserole,282,food
+01190_pita,pita,1189,food
+00298_cereal,cereal,297,food
+01067_nut,nut,1066,food
+00044_avocado,avocado,43,food
+00488_dip,dip,487,food
+01505_spam,spam,1504,food
+00740_ham,ham,739,food
+00056_bagel,bagel,55,food
+01349_salad,salad,1348,food
+01262_quesadilla,quesadilla,1261,food
+00899_lasagna,lasagna,898,food
+00226_burrito,burrito,225,food
+00990_meatball,meatball,989,food
+00557_enchilada,enchilada,556,food
