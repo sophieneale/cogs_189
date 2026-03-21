@@ -74,9 +74,8 @@ def train_eegnet(
     results   : dict with accuracy, loss, classification report
     """
 
-    # ------------------------------------------------------------------ #
+
     # 1. Filter categories if specified
-    # ------------------------------------------------------------------ #
     if categories is not None:
         train_df = train_df[train_df['category'].isin(categories)].reset_index(drop=True)
         test_df  = test_df[test_df['category'].isin(categories)].reset_index(drop=True)
@@ -84,9 +83,9 @@ def train_eegnet(
     n_categories = train_df['category'].nunique()
     print(f"Training on {n_categories} categories: {sorted(train_df['category'].unique())}")
 
-    # ------------------------------------------------------------------ #
+
     # 2. Load and aggregate EEG data across subjects
-    # ------------------------------------------------------------------ #
+
     train_eeg_list, test_eeg_list = [], []
 
     for sub in subjects:
@@ -106,18 +105,18 @@ def train_eegnet(
     train_eeg_combined = np.mean(train_eeg_list, axis=0) if len(subjects) > 1 else train_eeg_list[0]
     test_eeg_combined  = np.mean(test_eeg_list,  axis=0) if len(subjects) > 1 else test_eeg_list[0]
 
-    # ------------------------------------------------------------------ #
+
     # 3. Select stimuli indices from dataframes
-    # ------------------------------------------------------------------ #
+
     train_indices = train_df['index'].to_list()
     test_indices  = test_df['index'].to_list()
 
     x_train = train_eeg_combined[train_indices]  # (n_train_stimuli, trials, channels, timepoints)
     x_test  = test_eeg_combined[test_indices]    # (n_test_stimuli,  trials, channels, timepoints)
 
-    # ------------------------------------------------------------------ #
+
     # 4. Select channels if specified
-    # ------------------------------------------------------------------ #
+
     if channels is not None:
         x_train = x_train[:, :, channels, :]
         x_test  = x_test[:,  :, channels, :]
@@ -125,15 +124,15 @@ def train_eegnet(
     n_channels = x_train.shape[2]
     print(f"Using {n_channels} channels, {n_timepoints} timepoints")
 
-    # ------------------------------------------------------------------ #
+
     # 5. Reshape: (stimuli, trials, channels, time) → (samples, channels, time, 1)
-    # ------------------------------------------------------------------ #
+
     x_train = x_train.reshape(-1, n_channels, n_timepoints)[..., np.newaxis]
     x_test  = x_test.reshape(-1,  n_channels, n_timepoints)[..., np.newaxis]
 
-    # ------------------------------------------------------------------ #
+
     # 6. Build labels
-    # ------------------------------------------------------------------ #
+
     le = LabelEncoder()
     y_int       = le.fit_transform(train_df['category'].values)
     y_train     = to_categorical(np.repeat(y_int, train_trials), num_classes=n_categories)
@@ -144,18 +143,18 @@ def train_eegnet(
     print(f"x_train: {x_train.shape}, y_train: {y_train.shape}")
     print(f"x_test:  {x_test.shape},  y_test:  {y_test.shape}")
 
-    # ------------------------------------------------------------------ #
+
     # 7. Class weights
-    # ------------------------------------------------------------------ #
+
     class_weight_dict = None
     if use_class_weights:
         cw = compute_class_weight('balanced', classes=np.unique(y_int), y=y_int)
         class_weight_dict = dict(enumerate(cw))
         print(f"Class weights: { {le.classes_[k]: round(v, 3) for k, v in class_weight_dict.items()} }")
 
-    # ------------------------------------------------------------------ #
+
     # 8. Build and compile model
-    # ------------------------------------------------------------------ #
+
     model = em.EEGNet(
         nb_classes=n_categories,
         Chans=n_channels,
@@ -170,9 +169,9 @@ def train_eegnet(
     )
     model.summary()
 
-    # ------------------------------------------------------------------ #
+
     # 9. Train
-    # ------------------------------------------------------------------ #
+
     early_stop = EarlyStopping(monitor='val_loss', patience=patience, restore_best_weights=True)
 
     history = model.fit(
@@ -188,9 +187,9 @@ def train_eegnet(
     )
     print(f"Training stopped at epoch {len(history.history['loss'])}")
 
-    # ------------------------------------------------------------------ #
+
     # 10. Evaluate
-    # ------------------------------------------------------------------ #
+
     loss, accuracy = model.evaluate(x_test, y_test, verbose=0)
     print(f"\nTest loss: {loss:.4f}")
     print(f"Test accuracy: {accuracy:.4f}  (chance = {1/n_categories:.4f})\n")
@@ -200,9 +199,9 @@ def train_eegnet(
     report            = classification_report(true_indices, predicted_indices, target_names=le.classes_)
     print(report)
 
-    # ------------------------------------------------------------------ #
+
     # 11. Plots
-    # ------------------------------------------------------------------ #
+
     if plot:
         fig, axes = plt.subplots(1, 3, figsize=(18, 5))
 
@@ -234,9 +233,9 @@ def train_eegnet(
         plt.tight_layout()
         plt.show()
 
-    # ------------------------------------------------------------------ #
+
     # 12. Return everything useful
-    # ------------------------------------------------------------------ #
+
     results = {
         'test_loss':     loss,
         'test_accuracy': accuracy,
@@ -251,9 +250,7 @@ def train_eegnet(
     return model, history, le, results
 
 
-# ------------------------------------------------------------------ #
 # Example usage
-# ------------------------------------------------------------------ #
 if __name__ == "__main__":
     # assuming train_index_to_category and test_index_to_category are already loaded
 

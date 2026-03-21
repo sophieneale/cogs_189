@@ -12,9 +12,7 @@ def test_imports():
     print("model_summary updated")
 
 
-# ============================================================
 # HELPER: print all layer names so you can inspect the model
-# ============================================================
 def print_layer_names(model):
     for i, layer in enumerate(model.layers):
         try:
@@ -24,9 +22,7 @@ def print_layer_names(model):
         print(f"{i:3d}  {layer.name:40s}  {shape}")
 
 
-# ============================================================
 # 1. TEMPORAL FILTERS — frequency sensitivity via FFT
-# ============================================================
 def extract_temporal_filters(model, sfreq=100, layer_name=None, plot=True):
     """
     Extracts the temporal convolution filters from EEGNet's first conv layer
@@ -106,9 +102,7 @@ def extract_temporal_filters(model, sfreq=100, layer_name=None, plot=True):
     return filters, fft_power, freqs
 
 
-# ============================================================
 # 2. SPATIAL FILTERS — which channels/electrodes matter most
-# ============================================================
 def extract_spatial_filters(model, channel_names=None, layer_name=None, plot=True):
     """
     Extracts depthwise spatial filter weights — tells you which EEG
@@ -170,9 +164,7 @@ def extract_spatial_filters(model, channel_names=None, layer_name=None, plot=Tru
     return spatial_filters
 
 
-# ============================================================
 # 3. GRAD-CAM — per-trial heatmap over channels × time
-# ============================================================
 def compute_gradcam(model, x_samples, class_indices, layer_name=None):
     """
     Computes Grad-CAM heatmaps showing which timepoints drove the
@@ -296,9 +288,7 @@ def plot_gradcam(heatmaps, x_samples, class_names, channel_names=None, n_example
     plt.show()
 
 
-# ============================================================
 # 4. PERMUTATION IMPORTANCE — true per-channel importance
-# ============================================================
 def channel_importance_permutation(model, x_samples, y_true_int, channel_names=None, plot=True):
     """
     Computes channel importance by zeroing out one channel at a time
@@ -353,9 +343,7 @@ def channel_importance_permutation(model, x_samples, y_true_int, channel_names=N
     return importance
 
 
-# ============================================================
 # 5. FEATURE SPACE — t-SNE of learned embeddings
-# ============================================================
 def plot_feature_space(model, x_data, y_labels, le, method='tsne', layer_name=None):
     """
     Extracts embeddings from the penultimate layer and plots them
@@ -415,9 +403,7 @@ def plot_feature_space(model, x_data, y_labels, le, method='tsne', layer_name=No
     return embeddings_2d
 
 
-# ============================================================
 # 6. TIMEPOINT IMPORTANCE — average Grad-CAM over all trials
-# ============================================================
 def plot_timepoint_importance(heatmaps, channel_names=None, sfreq=100, times=None):
     """
     Averages Grad-CAM heatmaps across all trials to show which
@@ -462,9 +448,7 @@ def plot_timepoint_importance(heatmaps, channel_names=None, sfreq=100, times=Non
     return timepoint_importance
 
 
-# ============================================================
 # 7. MASTER FUNCTION — run all extractions at once
-# ============================================================
 def extract_all(model, x_data, y_true_int, y_pred_int, le,
                 channel_names=None, sfreq=100,
                 gradcam_n_examples=3,
